@@ -1,0 +1,11 @@
+accelerate==1.10.1
+h5py==3.14.0
+matplotlib==3.4.3
+numpy==1.24.3
+Pillow==10.2.0
+PyYAML==6.0.2
+scikit-learn==1.6.1
+scipy==1.10.1
+Shapely==2.0.7
+tensorboard
+tqdm==4.67.1
