@@ -43,7 +43,29 @@ This repository expects the curated LPBF dataset at:
 data/merged_thermal_data_lpbf_formal_10tr_3val_3te_withQ.h5
 ```
 
-See [data/README.md](data/README.md) for the expected split and the optional regeneration tools.
+Download the file from the Hugging Face dataset repository:
+
+- dataset repo: `https://huggingface.co/datasets/zhanghuaqing/MAM-PhyGNN`
+- filename: `merged_thermal_data_lpbf_formal_10tr_3val_3te_withQ.h5`
+- expected SHA256: `670b591d5e4b2443ee930a8c0660a95666bde277ce1b358c29af16d16604a12f`
+
+One simple way is:
+
+```bash
+pip install -U huggingface_hub
+python - <<'PY'
+from huggingface_hub import hf_hub_download
+
+hf_hub_download(
+    repo_id="zhanghuaqing/MAM-PhyGNN",
+    repo_type="dataset",
+    filename="merged_thermal_data_lpbf_formal_10tr_3val_3te_withQ.h5",
+    local_dir="data",
+)
+PY
+```
+
+See [data/README.md](data/README.md) for the split definition and the optional regeneration tools.
 
 ## Training
 
@@ -100,5 +122,5 @@ python test_and_visualize.py \
 
 - The default config uses relative paths and writes all runtime artifacts under `outputs/` and `runtime_data/`.
 - `data_root_dir` is set to `runtime_data`, so processed graph caches will be generated under `runtime_data/processed/`.
-- The thermal dataset file itself is intentionally not tracked by Git.
+- The thermal dataset file itself is intentionally not tracked by Git; it is distributed through the Hugging Face dataset repo above.
 - The current code keeps the original training and evaluation logic from the source repository; this repository only trims unrelated files and machine-specific paths.
